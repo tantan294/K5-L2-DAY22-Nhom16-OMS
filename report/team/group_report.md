@@ -9,23 +9,45 @@
 
 ## Before/after và ca khó
 
-<!-- Điền sau review: ảnh, mã annotation, bất đồng giữa hai lượt gán (wb08, wb11, wb13, wb15, wb17; pose wb08, wb13, wb20) và cách xử lý. Ca pose chưa đủ scope kèm bằng chứng. -->
+Bản lượt đầu (`exports/before/`) gộp từ export của người gán: OMS wb01–05 Trịnh Đức Hưng, wb06–10 Nguyễn Khải Hưng, wb11–20 Bùi Sỹ Tùng (sửa prelabel); pose wb01, 03, 04, 05 Trịnh Đức Hưng, wb08, 09, 13, 20 Nguyễn Khải Hưng. Dương Trí Dũng gán độc lập lượt hai từ ảnh trống (OMS wb08, 11, 13, 15, 17; pose wb08, 13, 20) trong task riêng, không xem bản lượt đầu. Reviewer Bùi Thanh Tân chồng hai bản lên ảnh (tăng sáng các ảnh tối) và chốt vào `exports/after/`. Mọi bất đồng và quyết định ghi trong [qc/review_log.csv](../../qc/review_log.csv) (25 dòng: 15 `fixed`, 10 `ignored` có lý do).
 
-Checker trên prelabel trước khi sửa (`reports/noisy`): 10 ảnh, 19 box, 3 ERROR, 1 REVIEW.
+Checker (`reports/before`, `reports/after`, `reports/compare`): cả hai bản 20 ảnh, 41 box, 10 skeleton, 0 ERROR. Before có 2 `R_CHILD_REVIEW_FLAG` (wb04, wb05); after 0, còn 8 `R_PENDING` là 8 box trẻ đã bật `can_review`, đúng yêu cầu guideline.
 
-| Ảnh | Mã | Mức | Nội dung |
-|---|---|---|---|
-| d22_wb11.jpg | E_SEAT_LAYOUT | ERROR | box b1 gán S1, không có trên camera này |
-| d22_wb12.jpg | E_SCHEMA | ERROR | box b2 thiếu `belt` |
-| d22_wb19.jpg | E_SCHEMA | ERROR | box b2 thiếu `belt` |
-| d22_wb14.jpg | R_DUP_SEAT | REVIEW | hai person cùng S3 |
+Prelabel `work_noisy.xml` (checker: 3 ERROR, 1 REVIEW) đã sửa: wb11 seat S1 → S3 và thêm người S5; wb12 thùng giấy bị gán person → item, bổ sung belt; wb13 thêm trẻ S3; wb14 xóa person trùng S3; wb19 bổ sung belt; wb11 bỏ occluded sai.
+
+| Ảnh | Bất đồng / lỗi | Xử lý |
+|---|---|---|
+| d22_wb03 | Box person S3 rộng tới xbr 604, đè sang người S5 | Thu về 502 theo đầu bàn tay |
+| d22_wb04, wb05 | Trẻ chưa bật can_review; belt=fastened không có dây | Bật can_review; wb04 not_fastened, wb05 unknown + occluded (tay cầm ghế em bé che) |
+| d22_wb15, 17, 18, 20 | Trẻ để belt=unknown dù vùng thân đủ sáng, không thấy dây (lỗi lặp 4 lần) | Đổi not_fastened; lượt 2 của Dũng ở wb15, wb17 cũng là not_fastened |
+| d22_wb08 | Box trẻ: hai lượt IoU≈0,85, bản Dũng hụt giày; child_seat occluded khác nhau | Giữ bản Khải Hưng (ôm tới giày, occluded=1) |
+| d22_wb08 pose S5 | Vai, khuỷu, cổ tay lệch 15–35 px giữa hai lượt | Dùng skeleton của Dũng (đúng khớp hơn khi chồng lên ảnh) |
+| d22_wb13 | Box trẻ hai lượt IoU≈0,73; belt Dũng fastened, Tùng unknown | Giữ bản Tùng (khớp phần thấy được) và unknown (tối, chăn che) |
+| d22_wb17 | Box trẻ hụt giày (ybr 591 so với 607,5) | ybr 606 |
+| d22_wb10 | Item S5 trong vùng rất tối | Tăng sáng xác nhận có vật tròn rời, giữ |
+| d22_wb20 pose | Dũng gán seat S3 cho trẻ ngồi bên phải ảnh | Giữ S5 của Khải Hưng; vị trí khớp hai lượt lệch ≤8 px |
+
+Ca pose khó:
+
+- **d22_wb13, trẻ S3 trong ghế em bé quay về sau**: ảnh rất tối, chỉ thấy rõ tất, gối, đùi; đầu là vùng tối ở đáy ghế (≈200–270, 500–545). Lượt 2 không vẽ skeleton, lượt 1 vẽ. Reviewer tăng sáng, phóng to và giữ skeleton: 12 điểm visible, ID 1–5 `occluded`, đủ scope. Reviewer ban đầu nhận định nhầm đầu ngoài khung; đã ghi lại trong review log.
+- **d22_wb05, trẻ trong ghế em bé**: lượt đầu để ID 1–5 `outside` nên không đủ scope; sửa mũi visible, mắt/tai occluded vì tay cầm che.
+- **d22_wb20, trẻ S5**: reviewer nghi vai/khuỷu/cổ tay lệch 10–22 px, nhưng lượt 2 độc lập đặt các điểm này trùng lượt 1 trong ≤8 px nên giữ nguyên.
+- Cổ chân ra ngoài khung để `outside` ở wb01, wb03, wb08 (S5), wb09.
+- Không có người nào trong 8 ảnh pose bị loại vì thiếu scope.
 
 ## QC và quyết định bàn giao
 
-<!-- Điền sau review: liên kết qc/qc_form.csv, qc/review_log.csv; Release / Hold / Rework và căn cứ. -->
+- Phiếu QC 4: [qc/qc_form.csv](../../qc/qc_form.csv) — 8/8 mục `yes`, mỗi mục có ảnh và box làm bằng chứng.
+- Review log: [qc/review_log.csv](../../qc/review_log.csv).
 
-- Phiếu QC: [qc/qc_form.csv](../../qc/qc_form.csv)
-- Review log: [qc/review_log.csv](../../qc/review_log.csv)
+**Đề xuất: Release.** Căn cứ:
+
+1. Bản OMS cuối qua schema, 0 ERROR, đủ 20 ảnh; bản pose đủ 8 ảnh, 10 skeleton đủ 17 ID, seat khớp box.
+2. Lỗi lặp cùng kiểu đã phát hiện (belt trẻ, 6 box) đều đã sửa trong bản cuối; không còn kiểu lỗi nào lặp từ 3 đơn vị.
+3. Mọi trẻ đều có box `age=child`, `can_review` bật; không có trẻ bị bỏ sót hoặc gán thành người lớn khi đối chiếu ảnh và lượt 2.
+4. 5 ảnh OMS và 3 ảnh pose có hai lượt độc lập; mọi bất đồng đã chốt kèm lý do.
+
+Rủi ro còn lại, để Coach đối chiếu với gold: các ảnh rất tối wb01 (belt unknown), wb13 (box trẻ và đầu occluded), wb18 (child_seat S5 trống) có thể lệch IoU; nhóm chưa có gold nên tỷ lệ lỗi box là ước lượng. Nếu gold cho tỷ lệ lỗi trên 5% hoặc thuộc tính dưới 98%, quyết định chuyển Hold theo [rubric](../../RUBRIC.md#release-hold-và-rework).
 
 ## Phân công và lệnh chạy lại
 

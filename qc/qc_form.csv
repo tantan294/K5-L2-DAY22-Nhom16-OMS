@@ -1,9 +1,9 @@
 item,question,answer,evidence,reviewer
-1,Mọi person kể cả trẻ đã có box?,,,
-2,Mọi child_seat kể cả ghế trống đã có box?,,,
-3,Seat đúng seat map và trùng ghế có lý do?,,,
-4,Age có căn cứ và ca nghi trẻ đã can_review?,,,
-5,Belt khớp bằng chứng nhìn thấy?,,,
-6,Item đủ cỡ và không phải bộ phận xe?,,,
-7,Box ôm phần nhìn thấy và occluded đúng?,,,
-8,Đã lưu và export XML đủ thuộc tính?,,,
+1,Mọi person kể cả trẻ đã có box?,yes,"exports/after/oms.xml có 20 person trên 20 ảnh, trong đó 8 trẻ (wb04, wb05, wb08, wb13, wb15, wb17, wb18, wb20). Prelabel thiếu person S5 ở wb11 và trẻ S3 ở wb13: đã thêm. Lượt 2 độc lập (wb08, wb11, wb13, wb15, wb17) khớp số người với lượt 1",Bùi Thanh Tân
+2,Mọi child_seat kể cả ghế trống đã có box?,yes,"15 child_seat; ghế trống vẫn gán: wb06 S3, wb07 S3, wb09 S3, wb16 S5, wb17 S5, wb18 S5 (tăng sáng xác nhận), wb20 S3",Bùi Thanh Tân
+3,Seat đúng seat map và trùng ghế có lý do?,yes,"Chỉ dùng S3 (25 box) và S5 (16 box), không có S1/S2/S4; checker after 0 E_SEAT_LAYOUT. Prelabel wb11 S1 đã sửa S3. wb14 prelabel có 2 person cùng S3 (R_DUP_SEAT): ảnh chỉ có 1 người, đã xóa box thừa. Các cặp trùng ghế còn lại là person + child_seat, hợp lệ",Bùi Thanh Tân
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,"age=child chỉ cho 8 người nhỏ ngồi trên ghế trẻ/ghế em bé, cả 8 bật can_review; reports/after 0 R_CHILD_REVIEW_FLAG (before có 2 ở wb04, wb05, đã sửa). Người không ngồi ghế trẻ (wb03, wb19) để adult, không đoán tuổi theo kích thước",Bùi Thanh Tân
+5,Belt khớp bằng chứng nhìn thấy?,yes,"Không box nào fastened: không thấy dây vai-hông trên người nào. 17 not_fastened; 3 unknown có lý do: wb01 ảnh quá tối, wb05 tay cầm ghế em bé che thân, wb13 tối và chăn che. Đã sửa fastened không căn cứ ở wb04, wb05 và unknown sai ở wb15, wb17, wb18, wb20 (xem review_log)",Bùi Thanh Tân
+6,Item đủ cỡ và không phải bộ phận xe?,yes,"6 item, cạnh ngắn nhất 148 px: túi wb10 S3, vật tròn wb10 S5 (tăng sáng xác nhận), thùng giấy wb12 S5 và wb13 S5, túi wb16 S3, ba lô wb19 S3. Prelabel wb12 gán thùng giấy thành person: đã đổi sang item",Bùi Thanh Tân
+7,Box ôm phần nhìn thấy và occluded đúng?,yes,"wb03 box S3 thu từ xbr 604 về 502; wb17 kéo ybr trẻ tới giày (606); wb13 box trẻ chốt theo phần thấy được (IoU 0,86 với ước lượng reviewer). occluded=1 cho child_seat có trẻ ngồi che (wb08, wb13, wb18) và trẻ bị tay cầm che (wb05); bỏ occluded sai của prelabel ở wb11 S3",Bùi Thanh Tân
+8,Đã lưu và export XML đủ thuộc tính?,yes,"4 XML CVAT for images 1.1: OMS 20 ảnh, Pose 8 ảnh đúng pose_required; check before/after 0 ERROR, 0 E_SCHEMA; 10 skeleton đủ 17 ID có seat khớp box; đã strip-metadata, verify-submission",Bùi Thanh Tân

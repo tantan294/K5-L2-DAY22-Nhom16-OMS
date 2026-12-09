@@ -4,7 +4,7 @@
 
 - Tên nhóm: Nhom16
 - Level và ca: L2, ca class-b
-- Mã gói đề: 
+- Mã gói đề: class-b-student
 - URL fork: https://github.com/tantan294/K5-L2-DAY22-Nhom16-OMS
 
 ## Thành viên
