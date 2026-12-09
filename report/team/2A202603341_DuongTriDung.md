@@ -6,8 +6,9 @@ Người D. Gán độc lập lượt hai từ ảnh trống: OMS trên d22_wb08
 
 ## Đóng góp và kiểm chéo
 
-<!-- Ghi đóng góp cụ thể, phần đã kiểm cho thành viên khác và một ca bạn đã giải quyết. -->
-
+OMS lượt 2: 5 ảnh (`wb08, 11, 13, 15, 17`).
+Pose lượt 2: 3 ảnh (`wb08, 13, 20`).
+d22_wb20: phải tự xác định seat dựa vào vị trí hông của người thay vì lấy từ box person.
 ## Bằng chứng
 
-<!-- Ghi tên ảnh, mã annotation, tệp log hoặc mục báo cáo liên quan. -->
+frame d22_wb13 có trẻ em nhưng quá tối, không nhìn thấy đầu nên không gán
